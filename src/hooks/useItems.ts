@@ -16,8 +16,11 @@ export function useAddItem() {
 
   return useMutation({
     mutationFn: (input: NewItem) => createItem(input),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ITEMS_QUERY_KEY });
+    onSuccess: (createdItem) => {
+      const previousItems =
+        queryClient.getQueryData<Item[] | undefined>(ITEMS_QUERY_KEY) || [];
+      const nextItems = [...previousItems, createdItem];
+      queryClient.setQueryData(ITEMS_QUERY_KEY, nextItems);
     },
   });
 }
@@ -28,8 +31,13 @@ export function useUpdateItem() {
   return useMutation({
     mutationFn: ({ id, input }: { id: number; input: UpdateItemInput }) =>
       updateItem(id, input),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ITEMS_QUERY_KEY });
+    onSuccess: (updatedItem) => {
+      const previousItems =
+        queryClient.getQueryData<Item[] | undefined>(ITEMS_QUERY_KEY) || [];
+      const nextItems = previousItems.map((item) =>
+        item.id === updatedItem.id ? updatedItem : item
+      );
+      queryClient.setQueryData(ITEMS_QUERY_KEY, nextItems);
     },
   });
 }
@@ -39,8 +47,11 @@ export function useDeleteItem() {
 
   return useMutation({
     mutationFn: (id: number) => deleteItem(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ITEMS_QUERY_KEY });
+    onSuccess: (_data, id) => {
+      const previousItems =
+        queryClient.getQueryData<Item[] | undefined>(ITEMS_QUERY_KEY) || [];
+      const nextItems = previousItems.filter((item) => item.id !== id);
+      queryClient.setQueryData(ITEMS_QUERY_KEY, nextItems);
     },
   });
 }

@@ -16,13 +16,13 @@
       "id": "c518",
       "title": "Tomato",
       "amount": 0,
-      "bought": true
+      "bought": false
     },
     {
       "id": "f35d",
       "title": "Lemon",
       "amount": 3,
-      "bought": true
+      "bought": false
     },
     {
       "id": "19a0",
