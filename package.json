@@ -8,7 +8,7 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "start:staging": "dotenv -e .env.staging -- expo start",
-    "start:production": "dotenv -e .env.production -- expo start",
+    "start:production": "dotenv -e .env.production -- expo start"
   },
   "dependencies": {
     "@expo/vector-icons": "^14.1.0",

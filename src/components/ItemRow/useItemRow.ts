@@ -4,8 +4,7 @@ import type { Item } from "../../types/item";
 
 export function useItemRow(item: Item) {
   const [isEditing, setIsEditing] = useState(false);
-  const [title, setTitle] = useState(item.title);
-  const [amount, setAmount] = useState(String(item.amount));
+  const [error, setError] = useState<string | null>(null);
 
   const updateMutation = useUpdateItem();
   const deleteMutation = useDeleteItem();
@@ -14,39 +13,41 @@ export function useItemRow(item: Item) {
 
   const cancelEditing = () => {
     setIsEditing(false);
-    setTitle(item.title);
-    setAmount(String(item.amount));
+    setError(null);
   };
 
-  const saveEdits = () => {
-    const parsedAmount = Number(amount) || 0;
-
-    updateMutation.mutate({
-      id: item.id,
-      input: { title, amount: parsedAmount },
-    });
-
-    setIsEditing(false);
-  };
+  const saveSuccess = () => setIsEditing(false);
 
   const toggleBought = () => {
-    updateMutation.mutate({ id: item.id, input: { bought: !item.bought } });
+    updateMutation.mutate(
+      { id: item.id, input: { bought: !item.bought } },
+      {
+        onError: (e) => {
+          const message =
+            e instanceof Error ? e.message : "Failed to update item";
+          setError(message);
+        },
+      }
+    );
   };
 
   const deleteItem = () => {
-    deleteMutation.mutate(item.id);
+    deleteMutation.mutate(item.id, {
+      onError: (e) => {
+        const message =
+          e instanceof Error ? e.message : "Failed to delete item";
+        setError(message);
+      },
+    });
   };
 
   return {
     isEditing,
-    title,
-    amount,
-    setTitle,
-    setAmount,
     startEditing,
     cancelEditing,
-    saveEdits,
+    saveSuccess,
     toggleBought,
     deleteItem,
+    error,
   };
 }
