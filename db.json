@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "id": "465c",
+      "title": "Milk",
+      "amount": 2,
+      "bought": false
+    },
+    {
+      "id": "7d90",
+      "title": "Sugar Milk",
+      "amount": 3,
+      "bought": false
+    },
+    {
+      "id": "d463",
+      "title": "Bananas",
+      "amount": 5,
+      "bought": false
+    },
+    {
+      "id": "c518",
+      "title": "Tomato",
+      "amount": 2,
+      "bought": false
+    },
+    {
+      "id": "f35d",
+      "title": "Lemon",
+      "amount": 3,
+      "bought": false
+    },
+    {
+      "id": "19a0",
+      "title": "Bread black",
+      "amount": 5,
+      "bought": false
+    },
+    {
+      "id": "be70",
+      "title": "Strawberry",
+      "amount": 1,
+      "bought": true
+    },
+    {
+      "id": "f945",
+      "title": "Lime",
+      "amount": 3,
+      "bought": true
+    },
+    {
+      "id": "ba0e",
+      "title": "Chicken",
+      "amount": 2,
+      "bought": true
+    },
+    {
+      "id": "1128",
+      "title": "Donut",
+      "amount": 5,
+      "bought": true
+    },
+    {
+      "id": "a21c",
+      "title": "Coffee",
+      "amount": 100,
+      "bought": true
+    },
+    {
+      "id": "3ca2",
+      "title": "Tea",
+      "amount": 5,
+      "bought": true
+    },
+    {
+      "id": "cc3f",
+      "title": "Meal",
+      "amount": 0,
+      "bought": true
+    }
+  ]
+}
