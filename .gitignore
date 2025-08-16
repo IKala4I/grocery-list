@@ -31,7 +31,10 @@ yarn-error.*
 *.pem
 
 # local env files
-.env*.local
+# .env* commented because it is a tech task, but should be uncommented in the future to save sensitive data
 
 # typescript
 *.tsbuildinfo
+
+ios/
+android/

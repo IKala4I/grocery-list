@@ -1,0 +1,23 @@
+{
+  "build": {
+    "staging": {
+      "channel": "staging",
+      "distribution": "internal",
+      "developmentClient": true,
+      "env": {
+        "APP_VARIANT": "staging",
+        "EXPO_PUBLIC_API_URL_STAGING": "http://localhost:3000"
+      }
+    },
+    "production": {
+      "channel": "production",
+      "developmentClient": true,
+      "env": {
+        "APP_VARIANT": "production",
+        "EXPO_PUBLIC_API_URL_PROD": "https://api.example.com"
+      }
+    }
+  }
+}
+
+
