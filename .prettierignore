@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+vendor/
+.bundle/
+
+# Build outputs
+android/
+ios/
+build/
+dist/
+coverage/
+
+# Generated files
+*.generated.*
+*.gen.*
+
+# Logs
+*.log
+
+# Environment variables
+.env*
+
+# Package managers
+yarn.lock
+package-lock.json
+.pnp.*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+
+# Metro
+.metro/
+
+# React Native
+*.jsbundle
+
+# Readme
+*.md
